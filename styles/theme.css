@@ -4070,8 +4070,8 @@ button.gallery-main:enabled {
   border-top: 1px solid var(--line);
 }
 
-.review > p,
-.question p {
+.review > p:not(.byline),
+.question p:not(.byline) {
   max-width: 68ch;
 }
 
