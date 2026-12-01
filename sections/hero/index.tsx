@@ -39,7 +39,7 @@ export default function Hero({ id, settings, store, model, preview }: Props) {
       data-align={settings.align}
       data-wide={settings.full_width || undefined}
       data-scheme={layout === 'overlay' ? 'overlay' : settings.scheme || 'bg'}
-      style={{ '--shade': `${settings.overlay ?? 30}%` } as CSSProperties}
+      style={{ '--shade': `${settings.overlay ?? 35}%` } as CSSProperties}
     >
       <div className="hero-inner">
         {media}

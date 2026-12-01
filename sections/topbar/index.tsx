@@ -8,7 +8,7 @@ export default function TopBar({ settings, store }: Props) {
   if (!whatsapp?.number && !phone?.number && !settings.tracking) return null
 
   return (
-    <div className="topbar">
+    <aside className="topbar" aria-label="Contato da loja">
       <div className="wrap">
         {whatsapp?.number && (
           <a href={whatsappUrl(whatsapp)} target="_blank" rel="noopener nofollow">
@@ -29,6 +29,6 @@ export default function TopBar({ settings, store }: Props) {
           </Link>
         )}
       </div>
-    </div>
+    </aside>
   )
 }

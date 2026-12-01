@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Icon, ownColors, route, type Props, type Settings } from '../../src/shared'
 import Link from '../../src/shims/link'
 
@@ -7,7 +8,7 @@ export default function TrustBar({ settings, store }: Props) {
 
   return (
     <section className="trust" data-scheme={settings.scheme || 'surface'} data-align={settings.align} data-lines={settings.lines || undefined} style={ownColors(settings)} aria-label="Vantagens da loja">
-      <ul className="wrap">
+      <ul className="wrap" style={{ '--n': items.length === 4 ? 2 : Math.min(items.length, 3) } as CSSProperties}>
         {items.map((item, index) => {
           const content = (
             <>

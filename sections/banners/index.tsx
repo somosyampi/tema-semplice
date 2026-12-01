@@ -11,7 +11,15 @@ export default function Banners({ id, settings, store, model, preview }: Props) 
     <Block settings={settings} name="banners">
       <div className={settings.full_width ? 'banners-wrap' : 'wrap'}>
         <Intro settings={settings} />
-        <ul className="banners-grid" data-count={banners.length} data-mosaic={mosaic || undefined} data-flip={settings.flip || undefined} data-mobile={settings.mobile}>
+        <ul
+          className="banners-grid"
+          data-count={banners.length}
+          data-mosaic={mosaic || undefined}
+          data-flip={settings.flip || undefined}
+          data-mobile={settings.mobile}
+          tabIndex={settings.mobile === 'rail' ? 0 : undefined}
+          aria-label={settings.mobile === 'rail' ? 'Banners' : undefined}
+        >
           {banners.map((banner, index) => (
             <li key={banner.id}>
               <Art banner={banner} store={store} sizes={sizes} priority={isFirst(model, id) && index === 0} />

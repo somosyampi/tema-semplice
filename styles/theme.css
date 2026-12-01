@@ -1102,15 +1102,20 @@ img.example {
 
 @media (max-width: 799.98px) {
   .trust ul {
-    justify-content: flex-start;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: 14px 12px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    text-align: center;
   }
 
-  .trust li {
-    scroll-snap-align: start;
+  .trust li,
+  .trust a {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    white-space: normal;
   }
 }
 
@@ -1146,6 +1151,10 @@ img.example {
 
 .hero-slides {
   grid-auto-columns: 100%;
+}
+
+.hero-slides[data-count='1'] {
+  overflow: visible;
 }
 
 .hero-slides img {
@@ -1316,7 +1325,7 @@ img.example {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) + 15%)), rgb(0 0 0 / var(--shade)) 60%);
+  background: linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) + 20%)), rgb(0 0 0 / var(--shade)) 60%);
   pointer-events: none;
 }
 
@@ -1325,6 +1334,7 @@ img.example {
   align-self: end;
   padding: clamp(28px, 5vw, 72px);
   color: var(--fg);
+  text-shadow: 0 1px 16px rgb(0 0 0 / 0.25);
   pointer-events: none;
 }
 

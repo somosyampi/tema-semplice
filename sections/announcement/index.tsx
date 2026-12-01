@@ -15,8 +15,8 @@ export default function Announcement({ settings, store, model }: Props) {
   const colors = { '--bar-bg': settings.background ?? undefined, '--bar-fg': settings.color ?? undefined } as CSSProperties
 
   return (
-    <div className="announcement" style={colors}>
+    <aside className="announcement" style={colors} aria-label="Aviso da loja">
       <p className="wrap">{settings.link ? <Link href={route(settings.link, store)}>{text}</Link> : text}</p>
-    </div>
+    </aside>
   )
 }
