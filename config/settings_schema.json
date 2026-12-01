@@ -354,6 +354,29 @@
     "css": "--body-size"
   },
   {
+    "id": "body_weight",
+    "type": "select",
+    "label": "Peso do texto",
+    "group": "Tipografia",
+    "options": [
+      {
+        "value": 300,
+        "label": "Leve"
+      },
+      {
+        "value": 400,
+        "label": "Normal"
+      },
+      {
+        "value": 500,
+        "label": "Médio"
+      }
+    ],
+    "default": 400,
+    "display": "buttons",
+    "css": "--body-weight"
+  },
+  {
     "id": "body_leading",
     "type": "number",
     "label": "Altura da linha do texto (%)",

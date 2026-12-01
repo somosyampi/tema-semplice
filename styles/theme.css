@@ -95,7 +95,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 calc(var(--body-size, 16) * 1px) / calc(var(--body-leading, 160) / 100) var(--body);
+  font: var(--body-weight, 400) calc(var(--body-size, 16) * 1px) / calc(var(--body-leading, 160) / 100) var(--body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
