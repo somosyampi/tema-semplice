@@ -1842,6 +1842,12 @@ body:has(main > yampi-section:first-of-type > .hero[data-layout='overlay'][data-
 
 .products[data-card='button'] .quick-buy .icon {
   width: 18px;
+@container (max-width: 210px) {
+  .products[data-card='button'] .quick-buy::after {
+    content: 'Adicionar';
+  }
+}
+
   height: 18px;
 }
 
