@@ -35,6 +35,8 @@
   --btn: var(--c-button, var(--c-text));
   --btn-fg: var(--c-button-text, var(--c-bg));
   --btn-2: var(--c-button-2, var(--c-text));
+
+  color-scheme: var(--color-scheme, light);
 }
 
 [data-scheme] {
@@ -4465,7 +4467,7 @@ button.gallery-main:enabled {
 .footer-logo img {
   object-fit: contain;
   object-position: left center;
-  filter: var(--logo-filter, none);
+  filter: var(--footer-logo-filter, none);
 }
 
 .social {

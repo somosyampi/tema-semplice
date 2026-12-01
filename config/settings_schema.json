@@ -83,6 +83,26 @@
     "css": "--c-save"
   },
   {
+    "id": "color_scheme",
+    "type": "select",
+    "label": "Controles do navegador",
+    "group": "Cores",
+    "options": [
+      {
+        "value": "light",
+        "label": "Claros"
+      },
+      {
+        "value": "dark",
+        "label": "Escuros"
+      }
+    ],
+    "default": "light",
+    "display": "buttons",
+    "help": "Campos, seletores e barras de rolagem do navegador; escuros combinam com fundo escuro.",
+    "css": "--color-scheme"
+  },
+  {
     "id": "button_background",
     "type": "color",
     "label": "Fundo do botão principal",
@@ -631,6 +651,29 @@
     "display": "buttons",
     "help": "Branco ou preto deixam o logo legível sobre um fundo escuro ou claro.",
     "css": "--logo-filter"
+  },
+  {
+    "id": "footer_logo_filter",
+    "type": "select",
+    "label": "Cor do logo no rodapé",
+    "group": "Logo",
+    "options": [
+      {
+        "value": "none",
+        "label": "Original"
+      },
+      {
+        "value": "brightness(0) invert(1)",
+        "label": "Branco"
+      },
+      {
+        "value": "brightness(0)",
+        "label": "Preto"
+      }
+    ],
+    "default": "none",
+    "display": "buttons",
+    "css": "--footer-logo-filter"
   },
   {
     "id": "cart_layout",

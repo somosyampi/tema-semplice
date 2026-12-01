@@ -34,6 +34,8 @@
     "card_style": "plain",
     "card_ratio": "4 / 5",
     "card_align": "start",
-    "logo_filter": "none"
+    "logo_filter": "none",
+    "footer_logo_filter": "none",
+    "color_scheme": "light"
   }
 }
