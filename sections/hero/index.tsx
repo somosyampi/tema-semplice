@@ -8,6 +8,8 @@ export default function Hero({ id, settings, store, model, preview }: Props) {
   const priority = isFirst(model, id)
   const split = layout === 'split'
   const sizes = split ? '(min-width: 900px) 55vw, 100vw' : '100vw'
+  const first = store.categories[0]
+  const buttons = { ...settings, cta_link: settings.cta_link || (first ? `/${first.slug}` : '/') }
   const media = banners.length > 0 && (
     <div className="hero-media">
       {/* ponytail: sem troca automática, que pede JavaScript; as setas e os marcadores são os do navegador (::scroll-button), onde houver. */}
@@ -20,12 +22,12 @@ export default function Hero({ id, settings, store, model, preview }: Props) {
       </ul>
     </div>
   )
-  const text = layout !== 'full' && (settings.eyebrow || settings.title || settings.text || settings.cta_label) && (
+  const text = layout !== 'full' && (settings.eyebrow || settings.title || settings.text || settings.cta_label || settings.cta2_label) && (
     <div className="hero-text">
       {settings.eyebrow && <p className="eyebrow">{settings.eyebrow}</p>}
       {settings.title && <h2>{settings.title}</h2>}
       {settings.text && <p className="lede">{settings.text}</p>}
-      <Actions settings={settings} store={store} />
+      <Actions settings={buttons} store={store} />
     </div>
   )
   if (!media && !text) return null
