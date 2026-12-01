@@ -1,0 +1,287 @@
+{
+  "name": "Produto",
+  "icon": "shirt",
+  "pages": [
+    "product"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "image_fit",
+      "type": "select",
+      "label": "Ajuste da foto",
+      "group": "Fotos",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Inteira"
+        },
+        {
+          "value": "cover",
+          "label": "Preenchendo"
+        }
+      ],
+      "default": "contain",
+      "display": "buttons"
+    },
+    {
+      "id": "show_breadcrumbs",
+      "type": "boolean",
+      "label": "Trilha de navegação",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_brand",
+      "type": "boolean",
+      "label": "Marca",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_ratings",
+      "type": "boolean",
+      "label": "Nota das avaliações",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_installments",
+      "type": "boolean",
+      "label": "Parcelas",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_warranty",
+      "type": "boolean",
+      "label": "Garantia",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "add_label",
+      "type": "text",
+      "label": "Texto do botão de compra",
+      "group": "Compra",
+      "placeholder": "Adicionar ao carrinho",
+      "default": "Adicionar ao carrinho"
+    },
+    {
+      "id": "low_stock",
+      "type": "number",
+      "label": "Aviso de estoque baixo",
+      "group": "Compra",
+      "help": "Com até quantas unidades o produto avisa que está acabando; 0 desliga o aviso.",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "trust",
+      "type": "list",
+      "label": "Garantias abaixo do botão",
+      "group": "Compra",
+      "max": 4,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Frete / Entrega",
+              "image": "/icons/truck.svg"
+            },
+            {
+              "value": "package",
+              "label": "Embalagem / Pedido",
+              "image": "/icons/package.svg"
+            },
+            {
+              "value": "return",
+              "label": "Troca / Devolução",
+              "image": "/icons/return.svg"
+            },
+            {
+              "value": "card",
+              "label": "Cartão de crédito",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "barcode",
+              "label": "Boleto",
+              "image": "/icons/barcode.svg"
+            },
+            {
+              "value": "lock",
+              "label": "Compra segura",
+              "image": "/icons/lock.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Garantia",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "phone",
+              "label": "Telefone",
+              "image": "/icons/phone.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente / Brinde",
+              "image": "/icons/gift.svg"
+            },
+            {
+              "value": "clock",
+              "label": "Prazo / Tempo",
+              "image": "/icons/clock.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade / Avaliação",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "heart",
+              "label": "Favorito / Cuidado",
+              "image": "/icons/heart.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Natural / Sustentável",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "tag",
+              "label": "Preço / Etiqueta",
+              "image": "/icons/tag.svg"
+            },
+            {
+              "value": "percent",
+              "label": "Desconto",
+              "image": "/icons/percent.svg"
+            },
+            {
+              "value": "award",
+              "label": "Prêmio / Destaque",
+              "image": "/icons/award.svg"
+            },
+            {
+              "value": "pin",
+              "label": "Endereço / Retirada",
+              "image": "/icons/pin.svg"
+            },
+            {
+              "value": "store",
+              "label": "Loja física",
+              "image": "/icons/store.svg"
+            },
+            {
+              "value": "check",
+              "label": "Aprovado / Confirmado",
+              "image": "/icons/check.svg"
+            },
+            {
+              "value": "sparkle",
+              "label": "Novidade",
+              "image": "/icons/sparkle.svg"
+            }
+          ],
+          "display": "images",
+          "default": "check"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "icon": "truck",
+          "text": "Entrega para todo o Brasil"
+        },
+        {
+          "icon": "return",
+          "text": "Trocas e devoluções facilitadas"
+        },
+        {
+          "icon": "lock",
+          "text": "Pagamento 100% seguro"
+        }
+      ]
+    },
+    {
+      "id": "show_kits",
+      "type": "boolean",
+      "label": "Kits",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "show_video",
+      "type": "boolean",
+      "label": "Vídeo do produto",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "description_open",
+      "type": "boolean",
+      "label": "Descrição aberta",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "show_specifications",
+      "type": "boolean",
+      "label": "Detalhes",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "show_shipping",
+      "type": "boolean",
+      "label": "Entrega e trocas",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "shipping_title",
+      "type": "text",
+      "label": "Título de entrega e trocas",
+      "group": "Conteúdo",
+      "default": "Entrega e trocas"
+    },
+    {
+      "id": "shipping_text",
+      "type": "richtext",
+      "label": "Texto de entrega e trocas",
+      "group": "Conteúdo",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

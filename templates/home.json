@@ -1,0 +1,40 @@
+{
+  "sections": [
+    {
+      "id": "banner",
+      "type": "hero"
+    },
+    {
+      "id": "confianca",
+      "type": "trust-bar"
+    },
+    {
+      "id": "categorias",
+      "type": "categories"
+    },
+    {
+      "id": "destaques",
+      "type": "collection"
+    },
+    {
+      "id": "colecao",
+      "type": "featured-collection"
+    },
+    {
+      "id": "diferenciais",
+      "type": "multicolumn"
+    },
+    {
+      "id": "depoimentos",
+      "type": "testimonials"
+    },
+    {
+      "id": "duvidas",
+      "type": "faq"
+    },
+    {
+      "id": "novidades",
+      "type": "newsletter"
+    }
+  ]
+}

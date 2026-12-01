@@ -1,0 +1,194 @@
+{
+  "name": "Banner principal",
+  "icon": "principal-banner",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Banners",
+      "max": 5,
+      "help": "Com mais de um, eles passam de lado."
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Layout",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "split",
+          "label": "Texto ao lado"
+        },
+        {
+          "value": "overlay",
+          "label": "Texto sobre a imagem"
+        },
+        {
+          "value": "full",
+          "label": "Só a arte"
+        }
+      ],
+      "default": "split",
+      "help": "Só a arte mostra o banner inteiro, para artes que já trazem o texto."
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à esquerda",
+      "group": "Layout",
+      "default": false,
+      "visible_if": {
+        "layout": "split"
+      }
+    },
+    {
+      "id": "height",
+      "type": "select",
+      "label": "Altura",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Adaptável"
+        },
+        {
+          "value": "m",
+          "label": "Média"
+        },
+        {
+          "value": "l",
+          "label": "Grande"
+        }
+      ],
+      "default": "l",
+      "display": "buttons",
+      "visible_if": {
+        "layout": [
+          "split",
+          "overlay"
+        ]
+      }
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left",
+      "display": "buttons"
+    },
+    {
+      "id": "overlay",
+      "type": "number",
+      "label": "Escurecer a imagem (%)",
+      "group": "Layout",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 35,
+      "visible_if": {
+        "layout": "overlay"
+      },
+      "help": "Mais escura, o texto claro fica legível sobre fotos claras."
+    },
+    {
+      "id": "full_width",
+      "type": "boolean",
+      "label": "De ponta a ponta",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Conteúdo",
+      "default": "Nova coleção"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Conteúdo",
+      "default": "Feito para durar, pensado para você"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Conteúdo",
+      "default": "Peças escolhidas com cuidado, com a qualidade que você merece e a entrega que você espera."
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Ver a coleção"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "group": "Botões",
+      "help": "Vazio, leva à primeira categoria da loja."
+    },
+    {
+      "id": "cta2_label",
+      "type": "text",
+      "label": "Texto do segundo botão",
+      "group": "Botões",
+      "help": "Um botão de contorno, ao lado do primeiro."
+    },
+    {
+      "id": "cta2_link",
+      "type": "url",
+      "label": "Link do segundo botão",
+      "group": "Botões"
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores da seção",
+      "group": "Estilo",
+      "options": [
+        {
+          "value": "bg",
+          "label": "Fundo"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "contrast",
+          "label": "Contraste"
+        }
+      ],
+      "default": "surface",
+      "help": "Os tons vêm das cores do tema; trocar lá muda todas as seções."
+    }
+  ]
+}
