@@ -52,7 +52,7 @@
 [data-scheme='accent'] {
   --bg: var(--c-accent);
   --fg: var(--c-on-accent);
-  --fg-2: color-mix(in srgb, var(--c-on-accent) 80%, var(--c-accent));
+  --fg-2: color-mix(in srgb, var(--c-on-accent) 85%, var(--c-accent));
   --line: color-mix(in srgb, var(--c-on-accent) 22%, var(--c-accent));
   --tint: color-mix(in srgb, var(--c-on-accent) 10%, var(--c-accent));
   --btn: var(--c-on-accent);
