@@ -2545,7 +2545,8 @@ img.example {
     animation: marquee 40s linear infinite;
   }
 
-  .logo-strip[data-layout='marquee']:hover .logo-list {
+  .logo-strip[data-layout='marquee']:is(:hover, :focus-within) .logo-list,
+  .logos:has(.marquee-toggle input:checked) .logo-list {
     animation-play-state: paused;
   }
 }
@@ -2556,7 +2557,8 @@ img.example {
     justify-content: center;
   }
 
-  .logo-strip[data-layout='marquee'] .logo-list[aria-hidden] {
+  .logo-strip[data-layout='marquee'] .logo-list[aria-hidden],
+  .marquee-toggle {
     display: none;
   }
 }
@@ -2719,6 +2721,46 @@ img.example {
 
 .sort-menu::backdrop {
   background: rgb(20 18 14 / 0.32);
+}
+
+.marquee-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  color: var(--fg-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.marquee-toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.marquee-toggle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.marquee-toggle span::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-inline: 3px solid currentColor;
+}
+
+.marquee-toggle input:checked + span::before {
+  border: 0;
+  border-left: 9px solid currentColor;
+  border-block: 5px solid transparent;
+}
+
+.marquee-toggle input:focus-visible + span {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
 }
 
 .sort-title {

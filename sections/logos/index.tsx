@@ -29,6 +29,12 @@ export default function Logos({ settings, store, preview }: Props) {
         {list(false)}
         {marquee && list(true)}
       </div>
+      {marquee && (
+        <label className="marquee-toggle">
+          <input type="checkbox" />
+          <span>Pausar a faixa</span>
+        </label>
+      )}
     </Block>
   )
 }
