@@ -16,7 +16,7 @@
       "id": "items",
       "type": "list",
       "label": "Itens",
-      "max": 12,
+      "max": 5,
       "fields": [
         {
           "id": "icon",
@@ -24,39 +24,54 @@
           "label": "Ícone",
           "options": [
             {
-              "value": "money",
-              "label": "Desconto / Preço",
-              "image": "/icons/money.svg"
-            },
-            {
-              "value": "star-rating",
-              "label": "Favorito / Qualidade",
-              "image": "/icons/star-rating.svg"
-            },
-            {
-              "value": "shipment",
+              "value": "truck",
               "label": "Frete / Entrega",
-              "image": "/icons/shipment.svg"
+              "image": "/icons/truck.svg"
             },
             {
-              "value": "billet",
-              "label": "Pagamento boleto",
-              "image": "/icons/billet.svg"
+              "value": "package",
+              "label": "Embalagem / Pedido",
+              "image": "/icons/package.svg"
             },
             {
-              "value": "credit-card",
-              "label": "Pagamento cartão",
-              "image": "/icons/credit-card.svg"
+              "value": "return",
+              "label": "Troca / Devolução",
+              "image": "/icons/return.svg"
+            },
+            {
+              "value": "card",
+              "label": "Cartão de crédito",
+              "image": "/icons/card.svg"
             },
             {
               "value": "pix",
-              "label": "Pagamento pix",
+              "label": "Pix",
               "image": "/icons/pix.svg"
             },
             {
-              "value": "clock",
-              "label": "Prazo / Tempo",
-              "image": "/icons/clock.svg"
+              "value": "barcode",
+              "label": "Boleto",
+              "image": "/icons/barcode.svg"
+            },
+            {
+              "value": "lock",
+              "label": "Compra segura",
+              "image": "/icons/lock.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Garantia",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "phone",
+              "label": "Telefone",
+              "image": "/icons/phone.svg"
             },
             {
               "value": "gift",
@@ -64,97 +79,156 @@
               "image": "/icons/gift.svg"
             },
             {
-              "value": "package",
-              "label": "Produto / Embalagem",
-              "image": "/icons/package.svg"
+              "value": "clock",
+              "label": "Prazo / Tempo",
+              "image": "/icons/clock.svg"
             },
             {
-              "value": "lock",
-              "label": "Segurança",
-              "image": "/icons/lock.svg"
+              "value": "star",
+              "label": "Qualidade / Avaliação",
+              "image": "/icons/star.svg"
             },
             {
-              "value": "support",
-              "label": "Suporte / Atendimento",
-              "image": "/icons/support.svg"
+              "value": "heart",
+              "label": "Favorito / Cuidado",
+              "image": "/icons/heart.svg"
             },
             {
-              "value": "refresh",
-              "label": "Troca / Devolução",
-              "image": "/icons/refresh.svg"
+              "value": "leaf",
+              "label": "Natural / Sustentável",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "tag",
+              "label": "Preço / Etiqueta",
+              "image": "/icons/tag.svg"
+            },
+            {
+              "value": "percent",
+              "label": "Desconto",
+              "image": "/icons/percent.svg"
+            },
+            {
+              "value": "award",
+              "label": "Prêmio / Destaque",
+              "image": "/icons/award.svg"
+            },
+            {
+              "value": "pin",
+              "label": "Endereço / Retirada",
+              "image": "/icons/pin.svg"
+            },
+            {
+              "value": "store",
+              "label": "Loja física",
+              "image": "/icons/store.svg"
+            },
+            {
+              "value": "check",
+              "label": "Aprovado / Confirmado",
+              "image": "/icons/check.svg"
+            },
+            {
+              "value": "sparkle",
+              "label": "Novidade",
+              "image": "/icons/sparkle.svg"
             }
           ],
-          "display": "images"
+          "display": "images",
+          "default": "check"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
         },
         {
           "id": "text",
-          "type": "richtext",
+          "type": "text",
           "label": "Texto"
         }
       ],
       "default": [
         {
-          "icon": "shipment",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Envio rápido e garantido",
-                  "bold": true
-                },
-                {
-                  "text": ", para todo Brasil"
-                }
-              ]
-            }
-          ]
+          "icon": "truck",
+          "title": "Entrega para todo o Brasil",
+          "text": "Frete calculado pelo CEP"
         },
         {
-          "icon": "credit-card",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Parcele suas compras",
-                  "bold": true
-                },
-                {
-                  "text": " com cartão de crédito"
-                }
-              ]
-            }
-          ]
+          "icon": "card",
+          "title": "Parcele suas compras",
+          "text": "No cartão de crédito"
+        },
+        {
+          "icon": "pix",
+          "title": "Pague com Pix",
+          "text": "Aprovação na hora"
         },
         {
           "icon": "lock",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Loja confiável",
-                  "bold": true
-                },
-                {
-                  "text": " com tecnologia segura"
-                }
-              ]
-            }
-          ]
+          "title": "Compra segura",
+          "text": "Seus dados protegidos"
         }
       ]
     },
     {
-      "id": "icon_color",
-      "type": "color",
-      "label": "Cor dos ícones"
+      "id": "boxed",
+      "type": "boolean",
+      "label": "Em caixas",
+      "group": "Layout",
+      "default": false
     },
     {
-      "id": "text_color",
-      "type": "color",
-      "label": "Cor do texto"
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores da seção",
+      "group": "Estilo",
+      "options": [
+        {
+          "value": "bg",
+          "label": "Fundo"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "contrast",
+          "label": "Contraste"
+        }
+      ],
+      "default": "bg",
+      "help": "Os tons vêm das cores do tema; trocar lá muda todas as seções."
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Estilo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "s",
+          "label": "Pequeno"
+        },
+        {
+          "value": "m",
+          "label": "Médio"
+        },
+        {
+          "value": "l",
+          "label": "Grande"
+        }
+      ],
+      "default": "m",
+      "display": "buttons"
     }
   ]
 }

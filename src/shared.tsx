@@ -1,38 +1,113 @@
 import type { Banner } from '@yampi/store-components/lib/home'
+import type { RichText as RichValue } from '@yampi/store-components/lib/rich-text'
 import { toRoute } from '@yampi/store-components/lib/routes'
+import { Prose } from '@yampi/store-components/prose'
+import { RichText } from '@yampi/store-components/rich-text'
+import type { Model, Store } from '@yampi/storefront-core/model'
 import type { SectionProps } from '@yampi/storefront-core/sections'
-import type { ReactNode } from 'react'
-import Image, { getImageProps } from './shims/image'
+import type { CSSProperties, ReactNode } from 'react'
+import { ICONS } from './icons'
+import { getImageProps } from './shims/image'
 import Link from './shims/link'
 
 export type Settings = Record<string, any>
 export type Props = SectionProps<Settings>
 
-export const CARD_SIZES = '(min-width: 1100px) 230px, (min-width: 700px) 24vw, 36vw'
-export const CARD_LABELS = { add: 'Adicionar {name} à sacola' }
-
 export const EXAMPLE_IMAGE = '/_yampi/tema/placeholder.svg'
 export const exampleBanner = (id: number): Banner => ({ id, name: '', link: null, image_url: EXAMPLE_IMAGE, mobile_image_url: null, dimensions: null })
 
+// A primeira seção da página é a que costuma ter o maior elemento da tela (LCP): só ela carrega a imagem sem esperar.
+export const isFirst = (model: Model, id: string) => model.sections[0]?.id === id
+
+export const route = (link: string | null | undefined, store: Store) => toRoute(link || '/', store.base_url)
+
 export function Hint({ children }: { children: ReactNode }) {
-  return <p className="placeholder-hint">{children}</p>
+  return <p className="hint">{children}</p>
 }
 
-export const lines = (text: string | null) => (text ?? '').split('\n').map((line) => line.trim()).filter(Boolean)
-export const cta = (settings: Settings) => (settings.cta_label ? { label: settings.cta_label as string, link: (settings.cta_link as string | null) ?? '/' } : null)
+export function Icon({ name, className = 'icon' }: { name: string; className?: string }) {
+  const d = ICONS[name]
+  if (!d) return null
+
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  )
+}
+
+export function Rich({ value }: { value: string | RichValue | null }) {
+  if (!value?.length) return null
+  return typeof value === 'string' ? <Prose html={value} /> : <RichText value={value} />
+}
+
+export const ownColors = (settings: Settings) => ({ '--bg': settings.background ?? undefined, '--fg': settings.color ?? undefined }) as CSSProperties
+
+export function Block({ settings, name, children }: { settings: Settings; name: string; children: ReactNode }) {
+  return (
+    <section className={`block ${name}`} data-scheme={settings.scheme || 'bg'} data-pad={settings.padding || 'm'} style={ownColors(settings)}>
+      {children}
+    </section>
+  )
+}
+
+export function Intro({ settings, link, center }: { settings: Settings; link?: ReactNode; center?: boolean }) {
+  const { eyebrow, title, text } = settings
+  if (!eyebrow && !title && !text && !link) return null
+
+  return (
+    <header className="intro" data-align={center || settings.align === 'center' ? 'center' : undefined}>
+      <div className="intro-text">
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        {title && <h2>{title}</h2>}
+        {typeof text === 'string' ? text && <p className="lede">{text}</p> : <Rich value={text} />}
+      </div>
+      {link}
+    </header>
+  )
+}
+
+export function More({ href, label }: { href: string; label: string }) {
+  return (
+    <Link href={href} className="more">
+      {label}
+      <Icon name="arrow-right" />
+    </Link>
+  )
+}
+
+export function Actions({ settings, store }: { settings: Settings; store: Store }) {
+  const buttons = [
+    { label: settings.cta_label, link: settings.cta_link, className: 'button' },
+    { label: settings.cta2_label, link: settings.cta2_link, className: 'button button-secondary' },
+  ].filter((button) => button.label)
+  if (!buttons.length) return null
+
+  return (
+    <div className="actions">
+      {buttons.map((button) => (
+        <Link key={button.className} href={route(button.link, store)} className={button.className}>
+          {button.label}
+        </Link>
+      ))}
+    </div>
+  )
+}
 
 const PORTRAIT = { width: 800, height: 1000 }
-const WIDE = { width: 1440, height: 560 }
+const WIDE = { width: 1440, height: 640 }
 
-const size = (banner: Banner, art: 'desktop' | 'mobile' = 'desktop', fallback = PORTRAIT) => ({
+const size = (banner: Banner, art: 'desktop' | 'mobile', fallback: { width: number; height: number }) => ({
   width: Math.round(Number(banner.dimensions?.[art].width)) || fallback.width,
   height: Math.round(Number(banner.dimensions?.[art].height)) || fallback.height,
 })
 
-export function Art({ banner, storeUrl, sizes, priority = false, className }: { banner: Banner; storeUrl: string; sizes: string; priority?: boolean; className?: string }) {
+type ArtProps = { banner: Banner; store: Store; sizes: string; priority?: boolean; className?: string; link?: boolean; portrait?: boolean }
+
+export function Art({ banner, store, sizes, priority = false, className, link = true, portrait = false }: ArtProps) {
   const common = { alt: banner.name, sizes, loading: priority ? 'eager' : 'lazy', fetchPriority: priority ? 'high' : undefined } as const
-  const desktop = getImageProps({ ...common, src: banner.image_url, ...size(banner, 'desktop', WIDE) }).props
-  const mobile = banner.mobile_image_url && getImageProps({ ...common, src: banner.mobile_image_url, ...size(banner, 'mobile') }).props
+  const desktop = getImageProps({ ...common, src: banner.image_url, ...size(banner, 'desktop', portrait ? PORTRAIT : WIDE) }).props
+  const mobile = banner.mobile_image_url && getImageProps({ ...common, src: banner.mobile_image_url, ...size(banner, 'mobile', PORTRAIT) }).props
 
   const picture = (
     <picture className={className}>
@@ -41,13 +116,5 @@ export function Art({ banner, storeUrl, sizes, priority = false, className }: { 
     </picture>
   )
 
-  return banner.link ? <Link href={toRoute(banner.link, storeUrl)}>{picture}</Link> : picture
-}
-
-export function Photo({ banner, sizes }: { banner: Banner; sizes: string }) {
-  return (
-    <span className="frame">
-      <Image src={banner.image_url} alt="" {...size(banner)} sizes={sizes} />
-    </span>
-  )
+  return link && banner.link ? <Link href={route(banner.link, store)}>{picture}</Link> : picture
 }

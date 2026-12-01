@@ -1,24 +1,24 @@
 import { Video } from '@yampi/store-components/video'
-import { EXAMPLE_IMAGE, Hint, type Props } from '../../src/shared'
+import { Block, EXAMPLE_IMAGE, Hint, Intro, type Props } from '../../src/shared'
 
 export default function VideoSection({ settings, preview }: Props) {
-  if (!settings.url)
-    return (
-      preview && (
-        <section className="section video-section">
-          {settings.title && <h2>{settings.title}</h2>}
-          <div className="video-example">
-            <img src={EXAMPLE_IMAGE} alt="" />
-          </div>
-          <Hint>Cole o endereço de um vídeo do YouTube ou do Vimeo no campo da seção.</Hint>
-        </section>
-      )
-    )
+  if (!settings.url && !preview) return null
 
   return (
-    <section className="section video-section">
-      {settings.title && <h2>{settings.title}</h2>}
-      <Video url={settings.url} title={settings.title ?? ''} />
-    </section>
+    <Block settings={settings} name="video-block">
+      <div className="wrap" data-width={settings.width}>
+        <Intro settings={settings} center />
+        {settings.url ? (
+          <Video url={settings.url} title={settings.title ?? ''} sizes={settings.width === 'full' ? '100vw' : '(min-width: 1100px) 1040px, 100vw'} />
+        ) : (
+          <>
+            <div className="video video-example">
+              <img src={EXAMPLE_IMAGE} alt="" />
+            </div>
+            <Hint>Cole o endereço de um vídeo do YouTube no campo da seção.</Hint>
+          </>
+        )}
+      </div>
+    </Block>
   )
 }

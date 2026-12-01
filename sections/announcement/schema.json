@@ -1,5 +1,5 @@
 {
-  "name": "Aviso",
+  "name": "Barra de aviso",
   "icon": "megaphone",
   "pages": [],
   "groups": [
@@ -21,13 +21,14 @@
     {
       "id": "only_home",
       "type": "boolean",
-      "label": "Só na home",
+      "label": "Só na página inicial",
       "default": false
     },
     {
       "id": "background",
       "type": "color",
-      "label": "Cor de fundo"
+      "label": "Cor de fundo",
+      "help": "Vazia, vale a cor da barra de aviso do tema."
     },
     {
       "id": "color",

@@ -1,31 +1,50 @@
 import type { Banner } from '@yampi/store-components/lib/home'
-import { fill } from '@yampi/store-components/lib/labels'
-import { useId, type CSSProperties } from 'react'
-import { Art, exampleBanner, type Props } from '../../src/shared'
+import type { CSSProperties } from 'react'
+import { Actions, Art, exampleBanner, isFirst, type Props } from '../../src/shared'
 
-const LABELS = { region: 'Destaques', slide: 'Ir para o banner {index} de {total}' }
-
-export default function Hero({ settings, store, preview }: Props) {
-  const id = useId()
+export default function Hero({ id, settings, store, model, preview }: Props) {
   const banners: Banner[] = settings.banners.length || !preview ? settings.banners : [exampleBanner(-1)]
-  const slides = banners.map((banner, index) => <Art key={banner.id} banner={banner} storeUrl={store.base_url} sizes="100vw" priority={index === 0} className="hero" />)
-  if (slides.length < 2) return slides[0] ?? null
+  const layout: string = banners.length ? settings.layout : 'text'
+  const priority = isFirst(model, id)
+  const split = layout === 'split'
+  const sizes = split ? '(min-width: 900px) 55vw, 100vw' : '100vw'
+  const media = banners.length > 0 && (
+    <div className="hero-media">
+      {/* ponytail: sem troca automática, que pede JavaScript; as setas e os marcadores são os do navegador (::scroll-button), onde houver. */}
+      <ul className="hero-slides rail" data-count={banners.length} tabIndex={banners.length > 1 ? 0 : undefined} aria-label={banners.length > 1 ? 'Banners' : undefined}>
+        {banners.map((banner, index) => (
+          <li key={banner.id}>
+            <Art banner={banner} store={store} sizes={sizes} priority={priority && index === 0} link={layout === 'full'} portrait={split} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+  const text = layout !== 'full' && (settings.eyebrow || settings.title || settings.text || settings.cta_label) && (
+    <div className="hero-text">
+      {settings.eyebrow && <p className="eyebrow">{settings.eyebrow}</p>}
+      {settings.title && <h2>{settings.title}</h2>}
+      {settings.text && <p className="lede">{settings.text}</p>}
+      <Actions settings={settings} store={store} />
+    </div>
+  )
+  if (!media && !text) return null
 
   return (
-    // ponytail: sem troca automática (o `slider_delay` do editor), que pede JavaScript; cada marcador é um link para a arte dele.
-    <div className="hero-carousel" style={{ '--slides': banners.length } as CSSProperties}>
-      <div className="hero-slides" role="region" aria-label={LABELS.region} tabIndex={0}>
-        {banners.map((banner, index) => (
-          <div key={banner.id} id={`${id}-${index}`}>
-            {slides[index]}
-          </div>
-        ))}
+    <section
+      className="hero"
+      data-layout={layout}
+      data-flip={settings.flip || undefined}
+      data-height={settings.height}
+      data-align={settings.align}
+      data-wide={settings.full_width || undefined}
+      data-scheme={layout === 'overlay' ? 'overlay' : settings.scheme || 'bg'}
+      style={{ '--shade': `${settings.overlay ?? 30}%` } as CSSProperties}
+    >
+      <div className="hero-inner">
+        {media}
+        {text}
       </div>
-      <nav className="hero-nav" aria-label={LABELS.region}>
-        {banners.map((banner, index) => (
-          <a key={banner.id} href={`#${id}-${index}`} aria-label={fill(LABELS.slide, { index: index + 1, total: banners.length })} />
-        ))}
-      </nav>
-    </div>
+    </section>
   )
 }

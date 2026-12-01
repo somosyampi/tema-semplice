@@ -19,7 +19,6 @@
       "type": "select",
       "label": "Alinhamento do título",
       "group": "Topo",
-      "display": "buttons",
       "options": [
         {
           "value": "left",
@@ -30,7 +29,8 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "left",
+      "display": "buttons"
     },
     {
       "id": "show_breadcrumbs",
@@ -54,7 +54,7 @@
       "min": 2,
       "max": 5,
       "step": 1,
-      "default": 3
+      "default": 4
     },
     {
       "id": "columns_mobile",
@@ -71,22 +71,22 @@
       "type": "select",
       "label": "Filtros",
       "group": "Filtros",
-      "display": "buttons",
       "options": [
-        {
-          "value": "sidebar",
-          "label": "Na lateral"
-        },
         {
           "value": "drawer",
           "label": "Num painel"
+        },
+        {
+          "value": "sidebar",
+          "label": "Na lateral"
         },
         {
           "value": "hidden",
           "label": "Esconder"
         }
       ],
-      "default": "sidebar",
+      "default": "drawer",
+      "display": "buttons",
       "help": "No celular, os filtros abrem sempre num painel."
     },
     {
@@ -129,7 +129,7 @@
       "type": "text",
       "label": "Mensagem",
       "group": "Sem resultados",
-      "default": "Nenhuma peça encontrada para “{busca}”."
+      "default": "Nenhum produto encontrado para “{busca}”."
     },
     {
       "id": "show_popular",

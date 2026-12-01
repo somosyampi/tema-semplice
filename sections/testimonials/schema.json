@@ -10,25 +10,185 @@
   ],
   "settings": [
     {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Conteúdo"
+    },
+    {
       "id": "title",
       "type": "text",
       "label": "Título",
-      "default": "Quem comprou, recomenda"
+      "group": "Conteúdo",
+      "default": "O que dizem nossos clientes"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Conteúdo"
     },
     {
       "id": "reviews",
       "type": "reviews",
-      "label": "Avaliações",
+      "label": "Avaliações da loja",
+      "group": "Conteúdo",
       "max": 12
     },
     {
-      "id": "visible",
+      "id": "items",
+      "type": "list",
+      "label": "Depoimentos escritos",
+      "group": "Conteúdo",
+      "max": 12,
+      "help": "Para mostrar depoimentos que chegaram por outros canais.",
+      "fields": [
+        {
+          "id": "quote",
+          "type": "textarea",
+          "label": "Depoimento"
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome"
+        },
+        {
+          "id": "detail",
+          "type": "text",
+          "label": "Detalhe",
+          "help": "Cidade, produto comprado ou o que quiser."
+        },
+        {
+          "id": "rating",
+          "type": "select",
+          "label": "Nota",
+          "options": [
+            {
+              "value": 5,
+              "label": "5 estrelas"
+            },
+            {
+              "value": 4,
+              "label": "4 estrelas"
+            },
+            {
+              "value": 3,
+              "label": "3 estrelas"
+            },
+            {
+              "value": 0,
+              "label": "Sem nota"
+            }
+          ],
+          "default": 5
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Layout",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "rail",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "grid",
+      "display": "buttons"
+    },
+    {
+      "id": "columns",
       "type": "number",
-      "label": "Visíveis por vez",
+      "label": "Depoimentos por linha no computador",
+      "group": "Layout",
       "min": 1,
       "max": 4,
       "step": 1,
-      "default": 4
+      "default": 3
+    },
+    {
+      "id": "stars",
+      "type": "boolean",
+      "label": "Estrelas da nota",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left",
+      "display": "buttons"
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores da seção",
+      "group": "Estilo",
+      "options": [
+        {
+          "value": "bg",
+          "label": "Fundo"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "contrast",
+          "label": "Contraste"
+        }
+      ],
+      "default": "bg",
+      "help": "Os tons vêm das cores do tema; trocar lá muda todas as seções."
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Estilo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "s",
+          "label": "Pequeno"
+        },
+        {
+          "value": "m",
+          "label": "Médio"
+        },
+        {
+          "value": "l",
+          "label": "Grande"
+        }
+      ],
+      "default": "m",
+      "display": "buttons"
     }
   ]
 }
