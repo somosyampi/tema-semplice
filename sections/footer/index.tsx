@@ -1,5 +1,6 @@
 import { Payments } from '@yampi/store-components/payments'
 import { whatsappUrl } from '@yampi/store-components/topbar'
+import type { CSSProperties } from 'react'
 import { Icon, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
 import Link from '../../src/shims/link'
@@ -8,8 +9,9 @@ const NETWORKS: Record<string, string> = { instagram: 'Instagram', facebook: 'Fa
 
 const cnpj = (digits: string) => digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5')
 
-export default function Footer({ settings, store }: Props) {
+export default function Footer({ settings, store, model }: Props) {
   const { company } = store
+  const style = (model.settings.footer_style as string) || 'columns'
   const profiles = Object.entries(NETWORKS).flatMap(([network, label]) => {
     const url = settings[network] ? company.social[`${network}_url`] : null
     return url ? [{ network, label, url }] : []
@@ -20,7 +22,7 @@ export default function Footer({ settings, store }: Props) {
   const legal = [company.razao_social, company.cnpj && `CNPJ ${cnpj(company.cnpj)}`, company.address?.full_address].filter(Boolean)
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-style={style}>
       <div className="footer-grid wrap">
         <div className="footer-brand">
           <Link href="/" className="footer-logo">
@@ -91,6 +93,13 @@ export default function Footer({ settings, store }: Props) {
           </div>
         )}
       </div>
+
+      {style === 'brand' && (
+        // O corpo da letra sai do número de letras: o nome ocupa a largura sem passar dela.
+        <p className="footer-wordmark wrap" aria-hidden="true" style={{ '--chars': Math.max(store.name.length, 4) } as CSSProperties}>
+          {store.name}
+        </p>
+      )}
 
       <div className="footer-bottom wrap">
         {settings.payments !== false && store.payments.length > 0 && <Payments payments={store.payments} />}

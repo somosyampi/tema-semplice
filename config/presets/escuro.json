@@ -36,6 +36,15 @@
     "card_align": "start",
     "logo_filter": "brightness(0) invert(1)",
     "footer_logo_filter": "brightness(0) invert(1)",
-    "color_scheme": "dark"
+    "color_scheme": "dark",
+    "header_style": "minimal",
+    "header_sticky": true,
+    "header_transparent": true,
+    "mobile_menu": "fullscreen",
+    "cart_layout": "modal",
+    "footer_style": "brand",
+    "product_gallery": "grid",
+    "product_info": "tabs",
+    "listing_filters": "top"
   }
 }

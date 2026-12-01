@@ -35,17 +35,18 @@ export function ListingView({ model, listing, settings, empty, after }: Props) {
   const found = listing.context === 'category' ? findCategory(model.store.categories, listing.slug) : null
   const parent = found?.parent ?? found?.category
   const children = settings.show_subcategories ? (parent?.children?.data ?? []) : []
-  const facets = settings.filters === 'hidden' ? [] : listing.facets
+  const filters = (model.settings.listing_filters as string) || 'drawer'
+  const facets = filters === 'hidden' ? [] : listing.facets
   const filtering = Object.values(state.filters ?? {}).flat().length
   const options: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...ORDER.filter((sort) => settings[`sort_${sort}`]).map((sort): [Sort, string] => [sort, SORTS[sort]])]
   const current = options.find(([sort]) => sort === state.sort_by)?.[1] ?? options[0][1]
   const description = settings.show_description && listing.description && state.page === 1 ? prose(listing.description, 2) : null
   // Com os filtros na lateral, sobra menos largura: no máximo três por linha.
-  const columns = Math.min(Number(settings.columns) || 4, facets.length && settings.filters === 'sidebar' ? 3 : 5)
+  const columns = Math.min(Number(settings.columns) || 4, facets.length && filters === 'sidebar' ? 3 : 5)
   const mobile = Number(settings.columns_mobile) || 2
 
   return (
-    <div className="listing" data-filters={facets.length ? settings.filters : 'hidden'} data-align={settings.title_align}>
+    <div className="listing" data-filters={facets.length ? filters : 'hidden'} data-align={settings.title_align}>
       <header className="listing-head wrap">
         {settings.show_breadcrumbs && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={listing.title} siteUrl={listing.siteUrl} />}
         <h1>{listing.title}</h1>

@@ -36,6 +36,15 @@
     "card_align": "start",
     "logo_filter": "none",
     "footer_logo_filter": "none",
-    "color_scheme": "light"
+    "color_scheme": "light",
+    "header_style": "inline",
+    "header_sticky": true,
+    "header_transparent": false,
+    "mobile_menu": "drawer",
+    "cart_layout": "drawer",
+    "footer_style": "columns",
+    "product_gallery": "side",
+    "product_info": "accordion",
+    "listing_filters": "drawer"
   }
 }

@@ -67,29 +67,6 @@
       "default": 2
     },
     {
-      "id": "filters",
-      "type": "select",
-      "label": "Filtros",
-      "group": "Filtros",
-      "options": [
-        {
-          "value": "drawer",
-          "label": "Num painel"
-        },
-        {
-          "value": "sidebar",
-          "label": "Na lateral"
-        },
-        {
-          "value": "hidden",
-          "label": "Esconder"
-        }
-      ],
-      "default": "drawer",
-      "display": "buttons",
-      "help": "No celular, os filtros abrem sempre num painel."
-    },
-    {
       "id": "sort_best_sellers",
       "type": "boolean",
       "label": "Mais vendidos",

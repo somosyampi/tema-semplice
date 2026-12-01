@@ -7,18 +7,50 @@ import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
 import { Video } from '@yampi/store-components/video'
+import { Fragment, type ReactNode } from 'react'
 import { Icon, Rich, type Props, type Settings } from '../../src/shared'
+import Image from '../../src/shims/image'
 
 const PHOTO_SIZES = '(min-width: 900px) 52vw, 100vw'
+const GRID_SIZES = '(min-width: 900px) 27vw, 86vw'
+const GRID_FIRST = '(min-width: 900px) 54vw, 86vw'
 const THUMB = { width: 72, height: 90 }
 
 export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
   const trust = (settings.trust as Settings[]).filter((item) => item.text)
+  const chosen = (model.settings.product_gallery as string) || 'side'
+  const gallery = chosen === 'grid' && product.images.length < 2 ? 'side' : chosen
+  const grid = gallery === 'grid'
+  // Na grade, a foto da ProductView fica escondida: com o mesmo `sizes`, o navegador baixa uma só vez a primeira foto.
+  const sizes = grid ? GRID_FIRST : PHOTO_SIZES
+  const details = [
+    product.description && { id: 'descricao', title: 'Descrição', open: settings.description_open, body: <Prose html={product.description} /> },
+    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes', open: false, body: <Prose html={product.specifications} /> },
+    settings.show_shipping && {
+      id: 'entrega',
+      title: settings.shipping_title || 'Entrega e trocas',
+      open: false,
+      body: (
+        <div className="prose">
+          <Rich value={settings.shipping_text} />
+          {store.pages.length > 0 && (
+            <ul>
+              {store.pages.map((page) => (
+                <li key={page.slug}>
+                  <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ),
+    },
+  ].filter(Boolean) as { id: string; title: string; open: boolean; body: ReactNode }[]
 
   return (
-    <div className="product-page wrap" data-gallery={settings.gallery} data-fit={settings.image_fit}>
+    <div className="product-page wrap" data-gallery={gallery} data-fit={settings.image_fit}>
       <JsonLd
         data={productSchema({
           id: product.id,
@@ -37,6 +69,17 @@ export default function ProductMain({ settings, store, model }: Props) {
       />
       {settings.show_breadcrumbs && <Crumbs trail={product.trail} current={product.name} siteUrl={siteUrl} />}
 
+      {grid && (
+        // ponytail: a grade mostra as fotos do produto, não as da variação escolhida; para trocá-las, ela teria de ir para a ProductView.
+        <ul className="gallery-grid rail" tabIndex={0} aria-label={`Fotos de ${product.name}`}>
+          {product.images.map((image, index) => (
+            <li key={image.url}>
+              <Image src={image.url} alt={index ? '' : product.name} fill sizes={index ? GRID_SIZES : sizes} loading={index ? 'lazy' : 'eager'} fetchPriority={index ? undefined : 'high'} />
+            </li>
+          ))}
+        </ul>
+      )}
+
       <ProductView
         name={product.name}
         brand={settings.show_brand ? product.brand : undefined}
@@ -52,7 +95,7 @@ export default function ProductMain({ settings, store, model }: Props) {
         cashbacks={store.cashbacks}
         lowStock={settings.low_stock}
         groups={product.groups}
-        sizes={PHOTO_SIZES}
+        sizes={sizes}
         thumb={THUMB}
         labels={{ add: settings.add_label || 'Adicionar ao carrinho' }}
       >
@@ -68,34 +111,30 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        <div className="product-details">
-          {product.description && (
-            <Accordion title="Descrição" open={settings.description_open}>
-              <Prose html={product.description} />
-            </Accordion>
-          )}
-          {settings.show_specifications && product.specifications && (
-            <Accordion title="Detalhes">
-              <Prose html={product.specifications} />
-            </Accordion>
-          )}
-          {settings.show_shipping && (
-            <Accordion title={settings.shipping_title || 'Entrega e trocas'}>
-              <div className="prose">
-                <Rich value={settings.shipping_text} />
-                {store.pages.length > 0 && (
-                  <ul>
-                    {store.pages.map((page) => (
-                      <li key={page.slug}>
-                        <a href={`/atendimento/${page.slug}`}>{page.name}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </Accordion>
-          )}
-        </div>
+        {details.length > 0 &&
+          (model.settings.product_info === 'tabs' ? (
+            <div className="info-tabs">
+              {details.map((detail, index) => (
+                <Fragment key={detail.id}>
+                  <input type="radio" name="informacoes" id={`info-${detail.id}`} defaultChecked={index === 0} />
+                  <label htmlFor={`info-${detail.id}`}>{detail.title}</label>
+                </Fragment>
+              ))}
+              {details.map((detail) => (
+                <section key={detail.id} aria-label={detail.title}>
+                  {detail.body}
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className="product-details">
+              {details.map((detail) => (
+                <Accordion key={detail.id} title={detail.title} open={detail.open}>
+                  {detail.body}
+                </Accordion>
+              ))}
+            </div>
+          ))}
       </ProductView>
     </div>
   )

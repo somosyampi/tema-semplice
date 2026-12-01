@@ -7,25 +7,6 @@
   "static": true,
   "settings": [
     {
-      "id": "gallery",
-      "type": "select",
-      "label": "Miniaturas das fotos",
-      "group": "Fotos",
-      "options": [
-        {
-          "value": "side",
-          "label": "Ao lado"
-        },
-        {
-          "value": "bottom",
-          "label": "Embaixo"
-        }
-      ],
-      "default": "side",
-      "display": "buttons",
-      "help": "No celular, ficam sempre embaixo."
-    },
-    {
       "id": "image_fit",
       "type": "select",
       "label": "Ajuste da foto",

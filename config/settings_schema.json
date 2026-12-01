@@ -474,6 +474,154 @@
     "css": "--motion"
   },
   {
+    "id": "header_style",
+    "type": "select",
+    "label": "Estilo",
+    "group": "Cabeçalho e menu",
+    "options": [
+      {
+        "value": "inline",
+        "label": "Logo à esquerda e menu na linha"
+      },
+      {
+        "value": "centered",
+        "label": "Logo no centro e menu embaixo"
+      },
+      {
+        "value": "split",
+        "label": "Menu à esquerda e logo no centro"
+      },
+      {
+        "value": "minimal",
+        "label": "Mínimo, com o menu na gaveta"
+      }
+    ],
+    "default": "inline",
+    "help": "No celular, o menu abre sempre na gaveta. O mínimo é bom para lojas com muitas categorias."
+  },
+  {
+    "id": "header_sticky",
+    "type": "boolean",
+    "label": "Fixar no topo ao rolar",
+    "group": "Cabeçalho e menu",
+    "default": true
+  },
+  {
+    "id": "header_transparent",
+    "type": "boolean",
+    "label": "Transparente sobre o banner principal",
+    "group": "Cabeçalho e menu",
+    "default": false,
+    "help": "Quando a página começa com o banner principal no layout de texto sobre a imagem. O logo e os ícones ficam brancos sobre a foto."
+  },
+  {
+    "id": "mobile_menu",
+    "type": "select",
+    "label": "Gaveta do menu",
+    "group": "Cabeçalho e menu",
+    "options": [
+      {
+        "value": "drawer",
+        "label": "Lateral"
+      },
+      {
+        "value": "fullscreen",
+        "label": "Tela cheia"
+      }
+    ],
+    "default": "drawer",
+    "display": "buttons"
+  },
+  {
+    "id": "footer_style",
+    "type": "select",
+    "label": "Estilo",
+    "group": "Rodapé",
+    "options": [
+      {
+        "value": "columns",
+        "label": "Colunas"
+      },
+      {
+        "value": "centered",
+        "label": "Centralizado"
+      },
+      {
+        "value": "brand",
+        "label": "Marca grande"
+      }
+    ],
+    "default": "columns",
+    "display": "buttons",
+    "help": "Para uma chamada de novidades no rodapé, acrescente a seção Chamada para novidades ao grupo do rodapé."
+  },
+  {
+    "id": "product_gallery",
+    "type": "select",
+    "label": "Fotos",
+    "group": "Página de produto",
+    "options": [
+      {
+        "value": "side",
+        "label": "Miniaturas ao lado"
+      },
+      {
+        "value": "bottom",
+        "label": "Miniaturas embaixo"
+      },
+      {
+        "value": "grid",
+        "label": "Todas em grade"
+      }
+    ],
+    "default": "side",
+    "help": "No celular, as miniaturas ficam embaixo e a grade vira um carrossel."
+  },
+  {
+    "id": "product_info",
+    "type": "select",
+    "label": "Descrição, detalhes e entrega",
+    "group": "Página de produto",
+    "options": [
+      {
+        "value": "accordion",
+        "label": "Em acordeão"
+      },
+      {
+        "value": "tabs",
+        "label": "Em abas"
+      }
+    ],
+    "default": "accordion",
+    "display": "buttons"
+  },
+  {
+    "id": "listing_filters",
+    "type": "select",
+    "label": "Filtros",
+    "group": "Vitrine e busca",
+    "options": [
+      {
+        "value": "drawer",
+        "label": "Num painel"
+      },
+      {
+        "value": "sidebar",
+        "label": "Na lateral"
+      },
+      {
+        "value": "top",
+        "label": "Numa barra no topo"
+      },
+      {
+        "value": "hidden",
+        "label": "Esconder"
+      }
+    ],
+    "default": "drawer",
+    "help": "Nas categorias, coleções e na busca. No celular, os filtros abrem sempre num painel."
+  },
+  {
     "id": "card_style",
     "type": "select",
     "label": "Estilo",
@@ -486,10 +634,15 @@
       {
         "value": "bordered",
         "label": "Com borda"
+      },
+      {
+        "value": "button",
+        "label": "Com botão"
       }
     ],
     "default": "plain",
-    "display": "buttons"
+    "display": "buttons",
+    "help": "Com botão, cada card traz o botão de comprar ou de ver o produto."
   },
   {
     "id": "card_ratio",
@@ -706,16 +859,20 @@
     "options": [
       {
         "value": "drawer",
-        "label": "Lateral"
+        "label": "Gaveta lateral"
+      },
+      {
+        "value": "modal",
+        "label": "Janela no centro"
       },
       {
         "value": "dropdown",
-        "label": "Flutuante"
+        "label": "Sob o ícone"
       }
     ],
     "default": "drawer",
     "display": "buttons",
-    "help": "Lateral abre de lado, melhor no celular; flutuante desce do ícone do carrinho."
+    "help": "A gaveta é a melhor no celular; sob o ícone, o carrinho desce compacto do ícone do carrinho."
   },
   {
     "id": "cart_item_savings",

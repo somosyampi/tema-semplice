@@ -8,59 +8,12 @@
   "static": true,
   "settings": [
     {
-      "id": "logo_position",
-      "type": "select",
-      "label": "Posição do logo",
-      "group": "Layout",
-      "options": [
-        {
-          "value": "left",
-          "label": "Esquerda"
-        },
-        {
-          "value": "center",
-          "label": "Centro"
-        }
-      ],
-      "default": "left",
-      "display": "buttons"
-    },
-    {
-      "id": "menu_style",
-      "type": "select",
-      "label": "Menu no computador",
-      "group": "Layout",
-      "options": [
-        {
-          "value": "inline",
-          "label": "Na barra"
-        },
-        {
-          "value": "below",
-          "label": "Abaixo do logo"
-        },
-        {
-          "value": "drawer",
-          "label": "Numa gaveta"
-        }
-      ],
-      "default": "inline",
-      "display": "buttons",
-      "help": "No celular, o menu abre sempre numa gaveta. Numa gaveta é melhor para lojas com muitas categorias."
-    },
-    {
-      "id": "sticky",
-      "type": "boolean",
-      "label": "Fixo no topo ao rolar",
-      "group": "Layout",
-      "default": true
-    },
-    {
       "id": "divider",
       "type": "boolean",
       "label": "Linha abaixo do cabeçalho",
       "group": "Layout",
-      "default": true
+      "default": true,
+      "help": "O estilo do cabeçalho e do menu fica nas configurações do tema, para os estilos prontos o trocarem."
     },
     {
       "id": "promotions",

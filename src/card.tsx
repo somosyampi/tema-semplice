@@ -39,6 +39,12 @@ function Card({ product, global, sizes, eager = false }: CardProps) {
       </Link>
       <Price prices={prices} />
       {quick && <QuickBuy skuId={quick} name={product.name} labels={LABELS} />}
+      {/* O card inteiro já é o link: este repete o destino para o mouse, fora do teclado e do leitor de tela. */}
+      {!quick && global.card_style === 'button' && (
+        <Link href={`/produto/${product.slug}`} className="card-cta" tabIndex={-1} aria-hidden="true">
+          Ver produto
+        </Link>
+      )}
     </li>
   )
 }

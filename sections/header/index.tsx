@@ -6,6 +6,7 @@ import Image from '../../src/shims/image'
 import Link from '../../src/shims/link'
 
 const CART_LABELS = { open_one: 'Abrir carrinho, {count} item', open_other: 'Abrir carrinho, {count} itens' }
+const STYLES: Record<string, [logo: string, menu: string]> = { inline: ['left', 'inline'], centered: ['center', 'below'], split: ['center', 'inline'], minimal: ['center', 'drawer'] }
 
 function Panel({ category }: { category: Category }) {
   const children = category.children?.data ?? []
@@ -29,6 +30,8 @@ function Panel({ category }: { category: Category }) {
 }
 
 export default function Header({ settings, store, model }: Props) {
+  const global = model.settings
+  const [logoPosition, menuStyle] = STYLES[global.header_style as string] ?? STYLES.inline
   const promotions = settings.promotions !== false ? store.promotions : []
   const logo = (
     <Link href="/" className="logo">
@@ -37,7 +40,15 @@ export default function Header({ settings, store, model }: Props) {
   )
 
   return (
-    <header className="site-header" data-logo={settings.logo_position} data-menu={settings.menu_style} data-sticky={settings.sticky || undefined} data-divider={settings.divider || undefined}>
+    <header
+      className="site-header"
+      data-logo={logoPosition}
+      data-menu={menuStyle}
+      data-sticky={global.header_sticky !== false || undefined}
+      data-transparent={global.header_transparent || undefined}
+      data-mobile-menu={global.mobile_menu}
+      data-divider={settings.divider || undefined}
+    >
       <div className="header-bar wrap">
         <button className="icon-button menu-toggle" popoverTarget="menu" aria-label="Abrir menu">
           <Icon name="menu" />

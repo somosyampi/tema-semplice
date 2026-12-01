@@ -31,11 +31,20 @@
     "button_case": "uppercase",
     "radius": 0,
     "spacing": "1.35",
-    "card_style": "plain",
+    "card_style": "button",
     "card_ratio": "2 / 3",
     "card_align": "center",
     "logo_filter": "none",
     "footer_logo_filter": "brightness(0) invert(1)",
-    "color_scheme": "light"
+    "color_scheme": "light",
+    "header_style": "centered",
+    "header_sticky": true,
+    "header_transparent": false,
+    "mobile_menu": "drawer",
+    "cart_layout": "dropdown",
+    "footer_style": "centered",
+    "product_gallery": "bottom",
+    "product_info": "accordion",
+    "listing_filters": "sidebar"
   }
 }
