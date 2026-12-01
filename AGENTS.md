@@ -43,8 +43,9 @@ arquivo, como trabalhar no tema.
 6. **O `schema.json` é o contrato com o editor e com a API.** Patch e minor só acrescentam campos, com valor
    padrão. Renomear, trocar o tipo ou tirar um campo ou uma seção é versão major e pede migração da configuração
    das lojas.
-7. **Os presets trazem todas as cores.** Uma cor que um preset muda e outro não deixaria a loja com a cor do
-   preset anterior ao trocar.
+7. **Os presets trazem todas as cores e todos os estilos.** Uma configuração que um preset muda e outro não
+   deixaria a loja com a do preset anterior ao trocar. Por isso os estilos (cabeçalho, carrinho, rodapé, card,
+   galeria do produto, filtros) moram nas configurações globais, e não nas seções: preset só muda o que é global.
 8. **Ícone novo** entra com o traçado em `src/icons.ts`, o SVG com o mesmo traçado em `public/icons/` (é o que o
    editor mostra) e a opção nos `schema.json` que escolhem ícone.
 9. **Fonte nova** entra em `woff2`, só latin e latin-ext, em `public/fonts/`, com o `@font-face`, a fonte de

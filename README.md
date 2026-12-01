@@ -22,10 +22,17 @@ $ yampi theme push -m "Troca o título do banner"
   novidades (um link, sem formulário) e faixa de logos de marcas.
 - **Em cada seção:** esquema de cores (fundo, superfície, acento ou contraste), espaço em volta e as
   variantes de layout dela.
+- **Estilos para escolher:** cabeçalho em quatro (logo à esquerda e menu na linha; logo no centro e menu
+  embaixo; menu à esquerda e logo no centro; mínimo, com o menu na gaveta), fixo ao rolar e transparente
+  sobre o banner; menu em gaveta lateral ou em tela cheia; carrinho em gaveta, janela no centro ou sob o
+  ícone; rodapé em colunas, centralizado ou com a marca grande; card simples, com borda ou com botão; fotos
+  do produto com miniaturas ao lado, embaixo ou em grade, e as informações em acordeão ou em abas; filtros
+  num painel, na lateral ou numa barra no topo.
 - **Configurações globais:** cores, botões, cabeçalho, rodapé e barra de aviso; fontes, tamanho, peso e
-  letras dos títulos; largura, espaçamento, cantos e animações; o card de produto (formato da foto,
-  segunda foto ao passar o mouse, selos, nota e compra rápida); logo e carrinho.
-- **Presets:** Claro (o padrão), Escuro e Areia.
+  letras dos títulos e do texto; largura, espaçamento, cantos e animações; o card de produto (formato da
+  foto, segunda foto ao passar o mouse, selos, nota e compra rápida); logo e carrinho.
+- **Presets:** Claro (o padrão), Escuro e Areia, cada um com as cores, as fontes e os estilos de um tema
+  completo.
 
 ## Estrutura
 
