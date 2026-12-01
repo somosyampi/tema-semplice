@@ -95,7 +95,6 @@ export default function Footer({ settings, store, model }: Props) {
       </div>
 
       {style === 'brand' && (
-        // O corpo da letra sai do número de letras: o nome ocupa a largura sem passar dela.
         <p className="footer-wordmark wrap" aria-hidden="true" style={{ '--chars': Math.max(store.name.length, 4) } as CSSProperties}>
           {store.name}
         </p>

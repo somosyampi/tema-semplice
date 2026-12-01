@@ -859,8 +859,6 @@ img.example {
   color: var(--fg);
 }
 
-/* Transparente só sobre o banner de texto sobre a imagem, de ponta a ponta, no começo da página. A margem negativa,
-   da altura do próprio cabeçalho, sobe o banner para baixo dele. */
 .site-header[data-transparent] {
   --header-h: 64px;
 }
@@ -1814,7 +1812,6 @@ body:has(main > yampi-section:first-of-type > .hero[data-layout='overlay'][data-
   --card-align: center;
 }
 
-/* Com botão, o de compra rápida vira o botão do card; os dois descem para o pé, alinhados entre os cards da linha. */
 .products[data-card='button'] .quick-buy,
 .card-cta {
   position: static;
@@ -3180,7 +3177,6 @@ a[aria-current] .swatch {
     transition: none;
   }
 
-  /* Cada filtro é uma linha: o nome à esquerda, as opções em pílulas; clicar no nome recolhe a linha. */
   .listing[data-filters='top'] .filter {
     display: grid;
     grid-template-columns: 180px minmax(0, 1fr);
