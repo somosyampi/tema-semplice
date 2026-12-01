@@ -121,7 +121,8 @@ export default function ProductMain({ settings, store, model }: Props) {
                 </Fragment>
               ))}
               {details.map((detail) => (
-                <section key={detail.id} aria-label={detail.title}>
+                <section key={detail.id}>
+                  <h2>{detail.title}</h2>
                   {detail.body}
                 </section>
               ))}

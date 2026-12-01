@@ -178,7 +178,9 @@ button {
 }
 
 .sr-only,
-.tabs > section > h2 {
+.tabs > section > h2,
+.info-tabs > section > h2,
+.site-footer[data-style='centered'] .footer-grid h2 {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1840,14 +1842,14 @@ body:has(main > yampi-section:first-of-type > .hero[data-layout='overlay'][data-
   content: 'Adicionar ao carrinho';
 }
 
-.products[data-card='button'] .quick-buy .icon {
-  width: 18px;
 @container (max-width: 210px) {
   .products[data-card='button'] .quick-buy::after {
     content: 'Adicionar';
   }
 }
 
+.products[data-card='button'] .quick-buy .icon {
+  width: 18px;
   height: 18px;
 }
 
@@ -5009,14 +5011,6 @@ button.gallery-main:enabled {
   margin-left: 0;
 }
 
-.site-footer[data-style='centered'] .footer-grid h2 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 .site-footer[data-style='centered'] .footer-grid ul:not(.social) {
   display: flex;
