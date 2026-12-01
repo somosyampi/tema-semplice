@@ -9,5 +9,48 @@
     "img": [
       "https://i.ytimg.com"
     ]
+  },
+  "catalog": {
+    "description": "O tema padrão da vitrine nova da Yampi: discreto, claro e com as fotos em primeiro plano. Serve a qualquer segmento, com cores, fontes e layout que você ajusta sem código, três estilos prontos e seções para montar a página inicial.",
+    "highlights": [
+      "Para lojas de qualquer segmento, com visual limpo e fotos em destaque",
+      "Três estilos prontos: Claro, Escuro e Areia",
+      "Cores, fontes, cantos e espaçamento ajustáveis sem código",
+      "Barra de confiança, perguntas frequentes e coleção com imagem",
+      "Cabeçalho com logo à esquerda ou no centro e menu em gaveta",
+      "Segunda foto do produto ao passar o mouse e compra rápida",
+      "Filtros, ordenação e páginas numeradas nas categorias e na busca",
+      "Leve e rápido: carrosséis só com CSS e fontes servidas pelo tema"
+    ],
+    "changes": [
+      "Primeira versão do tema."
+    ],
+    "demo": "https://tema-semplice.yampi-store.com",
+    "images": [
+      {
+        "src": "catalogo/inicio-computador.webp",
+        "alt": "Página inicial no computador, com o banner de texto ao lado da foto e a barra de confiança"
+      },
+      {
+        "src": "catalogo/inicio-celular.webp",
+        "alt": "Página inicial no celular"
+      },
+      {
+        "src": "catalogo/produto-computador.webp",
+        "alt": "Página de produto no computador, com as miniaturas ao lado da foto e as garantias abaixo do botão"
+      },
+      {
+        "src": "catalogo/produto-celular.webp",
+        "alt": "Página de produto no celular"
+      },
+      {
+        "src": "catalogo/categoria-computador.webp",
+        "alt": "Categoria Bolsas no computador, com atalhos de subcategoria e ordenação"
+      },
+      {
+        "src": "catalogo/categoria-celular.webp",
+        "alt": "Categoria Bolsas no celular"
+      }
+    ]
   }
 }
