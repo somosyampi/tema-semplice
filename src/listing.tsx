@@ -64,7 +64,7 @@ export function ListingView({ model, listing, settings, empty, after }: Props) {
         )}
       </header>
 
-      <div className="listing-bar wrap">
+      <div className="listing-bar wrap" hidden={!listing.products.length && !filtering}>
         {facets.length > 0 && (
           <button className="filter-toggle" popoverTarget={FILTERS_ID}>
             <Icon name="sliders" />
