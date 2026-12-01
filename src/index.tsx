@@ -6,7 +6,13 @@ import { Page, PageSections } from './page'
 
 const css = fonts + theme
 
-const PRELOAD = '</_yampi/tema/fonts/78eb2d37ccba2007-s.p.00r2o6pv87vbs.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin'
+const FILES: Record<string, string> = { Inter: 'inter-v20-latin', Manrope: 'manrope-v23-latin', Newsreader: 'newsreader-v26-latin' }
+
+// Só a fonte do texto, que aparece em toda página: pré-carregar as duas disputaria banda com a foto principal.
+function preload(settings: Model['settings']) {
+  const family = Object.keys(FILES).find((name) => String(settings.font_body ?? 'Inter').includes(name))
+  return family ? `</_yampi/tema/fonts/${FILES[family]}.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin` : null
+}
 
 export default {
   async fetch(request) {
@@ -17,6 +23,9 @@ export default {
     const model = await request.json<Model>()
     if (pathname === '/render-section') return new Response(await renderToReadableStream(<PageSections model={model} />), { headers: { 'content-type': 'text/html; charset=utf-8' } })
     const stream = await renderToReadableStream(<Page model={model} />)
-    return new Response(stream, { headers: { 'content-type': 'text/html; charset=utf-8', link: PRELOAD } })
+    const headers = new Headers({ 'content-type': 'text/html; charset=utf-8' })
+    const link = preload(model.settings)
+    if (link) headers.set('link', link)
+    return new Response(stream, { headers })
   },
 } satisfies ExportedHandler
