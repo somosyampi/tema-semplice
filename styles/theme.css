@@ -3799,6 +3799,10 @@ button.gallery-main:enabled {
   color: var(--c-save);
 }
 
+.cashback-from {
+  color: var(--fg-2);
+}
+
 .stock-low {
   color: var(--c-sale);
   font-weight: 500;

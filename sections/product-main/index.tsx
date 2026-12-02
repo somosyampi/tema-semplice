@@ -16,6 +16,8 @@ const GRID_SIZES = '(min-width: 900px) 27vw, 86vw'
 const GRID_FIRST = '(min-width: 900px) 54vw, 86vw'
 const THUMB = { width: 72, height: 90 }
 
+const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
+
 export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
@@ -92,12 +94,19 @@ export default function ProductMain({ settings, store, model }: Props) {
         ratings={settings.show_ratings ? product.rated?.ratings : undefined}
         warranty={settings.show_warranty ? product.warranty : undefined}
         installments={settings.show_installments ? product.installments : undefined}
-        cashbacks={store.cashbacks}
+        cashbacks={settings.show_cashback ? store.cashbacks : []}
+        cashbackFormat={settings.cashback_format}
+        cashbackThreshold={settings.cashback_threshold}
+        cashbackFrom={settings.cashback_from}
         lowStock={settings.low_stock}
         groups={product.groups}
         sizes={sizes}
         thumb={THUMB}
-        labels={{ add: settings.add_label || 'Adicionar ao carrinho' }}
+        labels={{
+          add: settings.add_label || 'Adicionar ao carrinho',
+          ...(settings.cashback_text && { cashback: cashbackText(settings.cashback_text) }),
+          ...(settings.cashback_from_text && { cashbackFrom: cashbackText(settings.cashback_from_text) }),
+        }}
       >
         {trust.length > 0 && (
           <ul className="product-trust">
