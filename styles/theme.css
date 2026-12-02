@@ -205,7 +205,8 @@ button {
   left: 12px;
 }
 
-.wrap {
+.wrap,
+.popular {
   width: 100%;
   max-width: var(--max);
   margin-inline: auto;
