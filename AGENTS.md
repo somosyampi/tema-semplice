@@ -55,6 +55,34 @@ arquivo, como trabalhar no tema.
     confere o formato.
 11. **Um CSS só,** sem framework: cada regra pesa em todas as páginas.
 
+## Estilo do tema
+
+- **Segmento:** qualquer um: é o tema padrão, o ponto de partida de quem ainda não tem identidade visual.
+- **Tom:** discreto e claro: o produto aparece, o tema não. Os textos falam com "você", em frases curtas e
+  próximas ("Feito para durar, pensado para você", "Sem spam. Só o que vale a pena."), com o vocabulário neutro
+  de qualquer loja ("produto", "carrinho").
+- **Tipografia:** Inter nos títulos e no texto, sem serifa, neutra e muito legível em tela; títulos no peso 500,
+  com as letras um pouco mais juntas (-0,02em), e rótulos em maiúsculas. O editor oferece ainda a Manrope
+  (geométrica, mais redonda) e a Newsreader (serifada, para um ar editorial).
+- **Cores:** off-white e grafite quentes: `--c-bg` quase branco, `--c-surface` areia clara, `--c-text` quase
+  preto e `--c-border` bege. O acento (`--c-accent`) é um verde-pinho escuro, usado pouco: barra de aviso e o
+  esquema "Acento". `--c-sale` vermelho e `--c-save` verde ficam no preço.
+- **Formas e ritmo:** cantos suaves de 6px (`--radius`) no botão e nos cards, linhas de 1px e sombra só no que
+  flutua (`--shadow`). Página de até 1320px; o espaço entre seções vai de 56 a 112px vezes `--space` (compacto,
+  confortável ou amplo). Na rolagem, os blocos sobem de leve.
+- **Variações:** cabeçalho em quatro arranjos, fixo e transparente sobre o banner; menu em gaveta ou tela cheia;
+  carrinho em gaveta, janela ou sob o ícone; rodapé em colunas, centralizado ou com a marca grande; card
+  simples, com borda ou com botão; galeria com miniaturas ao lado, embaixo ou em grade; filtros num painel, na
+  lateral ou numa barra; banner principal com texto ao lado, sobre a imagem ou só a arte; categorias em
+  cartões, com o nome sobre a foto ou em círculos.
+- **Presets:** Claro (o padrão: Inter, cantos de 6px, card simples, cabeçalho em linha), Escuro (Manrope,
+  botão em pílula, cantos de 12px, card com borda, cabeçalho mínimo e transparente, galeria em grade) e Areia
+  (Newsreader nos títulos, cantos retos, botão em maiúsculas, mais espaço, card alto com botão, tudo centrado).
+- **Fotos:** produto em fundo claro e liso, inteiro no card (o ajuste padrão não corta); banners em luz natural,
+  com espaço para o texto ao lado, sem rostos identificáveis nem logos.
+- **Evite:** dar ao padrão a cara de um segmento (fonte de efeito, cor forte, textura, vocabulário de nicho) e
+  espalhar o acento por áreas grandes. A personalidade fica nos presets e nos temas de segmento.
+
 ## Antes de dar por pronto
 
 - `npm run build`: valida o contrato e compila.
@@ -84,5 +112,5 @@ arquivo, como trabalhar no tema.
 
 ## Pull requests
 
-- Toda mudança entra por branch e pull request, com a label `headless-store`. O merge fica com quem revisa.
+- Toda mudança entra por branch e pull request. O merge fica com quem revisa.
 - A descrição é curta, em português: o que muda, por quê, o que quem usa precisa trocar e como foi conferido.

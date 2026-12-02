@@ -11,9 +11,6 @@ import { createRoot } from 'react-dom/client'
 
 const ISLANDS: Record<string, ComponentType<never>> = { AddKit, CartButton, Combos, CookieNotice, ProductView, QuickBuy, SearchBox, Video }
 
-// O popover não põe o foco no campo da busca (o SearchBox não leva autofocus): sem isto, abrir a busca pediria um segundo clique.
-document.addEventListener('toggle', (event) => (event as ToggleEvent).newState === 'open' && (event.target as HTMLElement).id === 'busca' && (event.target as HTMLElement).querySelector('input')?.focus(), true)
-
 // ponytail: as ilhas são desenhadas de novo no navegador, não hidratadas: um portal por ilha, todas sob o mesmo
 // CartProvider, para dividirem o carrinho. Hidratar sem trocar o HTML pede o formato do React Server Components.
 const marker = document.querySelector<HTMLScriptElement>('script[data-provider]')

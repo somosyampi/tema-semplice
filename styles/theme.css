@@ -205,7 +205,8 @@ button {
   left: 12px;
 }
 
-.wrap {
+.wrap,
+.popular {
   width: 100%;
   max-width: var(--max);
   margin-inline: auto;
@@ -937,6 +938,7 @@ body:has(main > yampi-section:first-of-type > .hero[data-layout='overlay'][data-
   max-width: none;
   margin: 0;
   padding: 20px 0;
+  overflow: visible;
   border: 0;
   border-bottom: 1px solid var(--line);
   background: var(--bg);
@@ -3797,6 +3799,10 @@ button.gallery-main:enabled {
   color: var(--c-save);
 }
 
+.cashback-from {
+  color: var(--fg-2);
+}
+
 .stock-low {
   color: var(--c-sale);
   font-weight: 500;
@@ -3886,18 +3892,34 @@ button.gallery-main:enabled {
   cursor: not-allowed;
 }
 
-.tiers {
+.tiers,
+.spend-tiers {
   margin-top: 24px;
 }
 
-.tiers-title {
+.tiers-title,
+.spend-tiers-title {
   margin-bottom: 10px;
   color: var(--c-save);
 }
 
-.tiers ul {
+.spend-tiers-note {
+  margin: -6px 0 10px;
+  font-size: 13px;
+}
+
+.tiers ul,
+.spend-tiers ul {
   display: grid;
   gap: 8px;
+}
+
+.spend-tiers li {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .tiers button {
@@ -3925,6 +3947,26 @@ button.gallery-main:enabled {
 .tiers strong,
 .kit-total strong {
   font-weight: 600;
+}
+
+[data-tiers='cards'] :is(.tiers, .spend-tiers) ul {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+[data-tiers='cards'] .spend-tiers li {
+  display: grid;
+  place-items: center;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+[data-tiers='cards'] .tiers button {
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  height: 100%;
+  padding: 16px 10px;
+  text-align: center;
 }
 
 .customizations {
@@ -4292,6 +4334,25 @@ button.gallery-main:enabled {
   width: 100%;
 }
 
+[data-kits='boxed'] .kit {
+  border-color: transparent;
+  background: var(--tint);
+}
+
+[data-kits='boxed'] .pick-media {
+  background: var(--bg);
+}
+
+[data-kits='boxed'] .kit .button {
+  background: var(--btn);
+  box-shadow: none;
+  color: var(--btn-fg);
+}
+
+[data-kits='boxed'] .kit .button:hover {
+  background: color-mix(in srgb, var(--btn) 84%, var(--bg));
+}
+
 .combos h2,
 .feedback .reviews > h2,
 .feedback .questions > h2 {
@@ -4309,6 +4370,22 @@ button.gallery-main:enabled {
 
 .combo + .combo {
   margin-top: 16px;
+}
+
+[data-combos='plain'] .combo {
+  padding-inline: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+[data-combos='plain'] .combo + .combo {
+  margin-top: 0;
+  border-top: 0;
+}
+
+[data-combos='plain'] .combo-media {
+  background: var(--tint);
 }
 
 .combo-items {
