@@ -619,7 +619,7 @@
       }
     ],
     "default": "drawer",
-    "help": "Nas categorias, coleções e na busca. No celular, os filtros abrem sempre num painel."
+    "help": "Nas categorias, coleções e na busca. No celular, os filtros abrem sempre num painel. Eles vêm do cadastro dos produtos da loja: a marca, as categorias e os filtros de cada produto, como cor e tamanho."
   },
   {
     "id": "card_style",

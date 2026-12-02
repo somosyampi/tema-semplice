@@ -36,7 +36,8 @@ export function ListingView({ model, listing, settings, empty, after }: Props) {
   const parent = found?.parent ?? found?.category
   const children = settings.show_subcategories ? (parent?.children?.data ?? []) : []
   const filters = (model.settings.listing_filters as string) || 'drawer'
-  const facets = filters === 'hidden' ? [] : listing.facets
+  const facets =
+    filters === 'hidden' ? [] : listing.facets.filter(({ param }) => (settings.filter_brands || !param.startsWith('brand')) && (settings.filter_categories || !param.startsWith('categor')))
   const filtering = Object.values(state.filters ?? {}).flat().length
   const options: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...ORDER.filter((sort) => settings[`sort_${sort}`]).map((sort): [Sort, string] => [sort, SORTS[sort]])]
   const current = options.find(([sort]) => sort === state.sort_by)?.[1] ?? options[0][1]
@@ -95,7 +96,15 @@ export function ListingView({ model, listing, settings, empty, after }: Props) {
       </div>
 
       <div className="listing-body wrap">
-        <Filters facets={facets} state={state} base={listing.base} extra={listing.extra} total={listing.total} />
+        <Filters
+          facets={facets}
+          state={state}
+          base={listing.base}
+          extra={listing.extra}
+          total={listing.total}
+          open={settings.filters_open === 'all' ? undefined : Number(settings.filters_open)}
+          exclusive={settings.filters_exclusive}
+        />
 
         <div className="listing-results">
           {listing.products.length > 0 ? (
