@@ -1,5 +1,5 @@
 {
-  "name": "prova-tema-semplice",
+  "name": "tema-semplice",
   "main": "dist/worker.js",
   "no_bundle": true,
   "compatibility_date": "2026-09-01",
