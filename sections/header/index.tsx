@@ -90,6 +90,7 @@ export default function Header({ settings, store, model }: Props) {
             complete={settings.search_complete !== false}
             popular={settings.search_popular !== false}
             terms={settings.search_terms?.split('\n')}
+            panel="busca"
             labels={{ ...(settings.search_placeholder && { placeholder: settings.search_placeholder }), ...(settings.search_title && { top: settings.search_title }) }}
           />
           <button className="icon-button" popoverTarget="busca" popoverTargetAction="hide" aria-label="Fechar busca">
