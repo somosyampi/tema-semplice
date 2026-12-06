@@ -47,7 +47,7 @@ export function ListingView({ model, listing, settings, empty, after }: Props) {
   const mobile = Number(settings.columns_mobile) || 2
 
   return (
-    <div className="listing" data-filters={facets.length ? filters : 'hidden'} data-align={settings.title_align}>
+    <div data-yampi-listing="" className="listing" data-filters={facets.length ? filters : 'hidden'} data-align={settings.title_align}>
       <header className="listing-head wrap">
         {settings.show_breadcrumbs && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={listing.title} siteUrl={listing.siteUrl} />}
         <h1>{listing.title}</h1>
