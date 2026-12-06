@@ -12,10 +12,10 @@ import { Fragment, type ReactNode } from 'react'
 import { Icon, Rich, type Props, type Settings } from '../../src/shared'
 import Image from '../../src/shims/image'
 
-const PHOTO_SIZES = '(min-width: 900px) 52vw, 100vw'
+export const PHOTO_SIZES = '(min-width: 900px) 52vw, 100vw'
 const GRID_SIZES = '(min-width: 900px) 27vw, 86vw'
 const GRID_FIRST = '(min-width: 900px) 54vw, 86vw'
-const THUMB = { width: 72, height: 90 }
+export const THUMB = { width: 72, height: 90 }
 
 const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
 
