@@ -6,6 +6,7 @@ import { plain } from '@yampi/store-components/lib/format'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import { Specs } from '@yampi/store-components/specs'
 import { SpendTiers } from '@yampi/store-components/spend-tiers'
 import { Video } from '@yampi/store-components/video'
 import { Fragment, type ReactNode } from 'react'
@@ -26,11 +27,12 @@ export default function ProductMain({ settings, store, model }: Props) {
   const chosen = (model.settings.product_gallery as string) || 'side'
   const gallery = chosen === 'grid' && product.images.length < 2 ? 'side' : chosen
   const grid = gallery === 'grid'
+  const minimal = settings.info_layout !== 'standard'
   // Na grade, a foto da ProductView fica escondida: com o mesmo `sizes`, o navegador baixa uma só vez a primeira foto.
   const sizes = grid ? GRID_FIRST : PHOTO_SIZES
   const details = [
     product.description && { id: 'descricao', title: 'Descrição', open: settings.description_open, body: <Prose html={product.description} /> },
-    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes', open: false, body: <Prose html={product.specifications} /> },
+    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes', open: false, body: <Specs html={product.specifications} /> },
     settings.show_shipping && {
       id: 'entrega',
       title: settings.shipping_title || 'Entrega e trocas',
@@ -124,7 +126,15 @@ export default function ProductMain({ settings, store, model }: Props) {
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={settings.kits_title ? { eyebrow: settings.kits_title } : undefined} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
         {details.length > 0 &&
-          (model.settings.product_info === 'tabs' ? (
+          (minimal ? (
+            <div className="product-details" data-style="minimal">
+              {details.map((detail) => (
+                <Accordion key={detail.id} title={detail.title}>
+                  {detail.body}
+                </Accordion>
+              ))}
+            </div>
+          ) : model.settings.product_info === 'tabs' ? (
             <div className="info-tabs">
               {details.map((detail, index) => (
                 <Fragment key={detail.id}>

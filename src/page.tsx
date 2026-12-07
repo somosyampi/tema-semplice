@@ -78,7 +78,7 @@ export function Page({ model }: { model: Model }) {
       </a>
       <CartProvider checkout={store.checkout} {...cartOptions(model.settings)}>
         <Sections model={model} sections={model.groups?.header ?? []} group="header" />
-        <main id="conteudo" data-page={model.page}>
+        <main id="conteudo" data-width={model.settings.page_layout === 'full' ? 'full' : undefined} data-page={model.page}>
           <Content model={model} />
         </main>
         <Sections model={model} sections={model.groups?.footer ?? []} group="footer" />
