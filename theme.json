@@ -22,6 +22,37 @@
       "Filtros, ordenação e páginas numeradas nas categorias e na busca",
       "Leve e rápido: carrosséis só com CSS e fontes servidas pelo tema"
     ],
+    "segments": [
+      "moda",
+      "beleza",
+      "bem-estar",
+      "casa-e-decoracao",
+      "eletronicos",
+      "esporte",
+      "alimentos-e-bebidas",
+      "departamentos"
+    ],
+    "features": [
+      "tela-cheia",
+      "cabecalho-fixo",
+      "segunda-foto",
+      "perguntas-frequentes",
+      "filtros-sem-recarregar",
+      "busca-com-sugestoes",
+      "compra-rapida",
+      "formatos-de-carrinho",
+      "layouts-de-galeria",
+      "barra-de-compra-fixa",
+      "video-do-produto",
+      "cashback",
+      "preco-por-quantidade",
+      "compre-junto",
+      "avaliacoes-e-perguntas",
+      "estoque-baixo",
+      "depoimentos",
+      "landing-pages",
+      "estilos-prontos"
+    ],
     "changes": [
       "Largura da página: contida ou em tela cheia, com banners até a borda e vitrine de 4 a 6 colunas nas telas grandes",
       "Descrição e detalhes do produto em sanfonas mínimas, todas fechadas e só com o título; a opção Acordeão ou abas mantém o layout atual",
