@@ -424,6 +424,25 @@
       "default": true
     },
     {
+      "id": "info_layout",
+      "type": "select",
+      "label": "Descrição e detalhes",
+      "group": "Conteúdo",
+      "default": "minimal",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "minimal",
+          "label": "Sanfonas mínimas"
+        },
+        {
+          "value": "standard",
+          "label": "Acordeão ou abas"
+        }
+      ],
+      "help": "Sanfonas mínimas: todas fechadas, só com o título. Acordeão ou abas: como na configuração do tema, com a descrição aberta se ligada."
+    },
+    {
       "id": "description_open",
       "type": "boolean",
       "label": "Descrição aberta",
