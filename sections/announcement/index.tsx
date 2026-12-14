@@ -1,4 +1,4 @@
-import type { Store } from '@yampi/storefront-core/model'
+import type { Store } from '@useyampi/storefront-core/model'
 import type { CSSProperties } from 'react'
 import { route, type Props } from '../../src/shared'
 import Link from '../../src/shims/link'
